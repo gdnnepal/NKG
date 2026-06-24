@@ -1,15 +1,16 @@
 #!/bin/bash
-# YummyCloud Installer - Run from SSH terminal
+# NKG Installer - Run from SSH terminal
 # Usage: bash install.sh
 
 echo "======================================"
-echo "   YummyCloud - Food Delivery Setup"
+echo "   NKG - Food Delivery Setup"
 echo "======================================"
 echo ""
 
 # Collect details
 read -p "Store/Kitchen Name: " KITCHEN_NAME
-read -p "Domain (with https://): " DOMAIN
+read -p "Domain (with https://) [https://newarikhajaghar.com.np]: " DOMAIN
+DOMAIN=${DOMAIN:-https://newarikhajaghar.com.np}
 read -p "DB Host [localhost]: " DB_HOST
 DB_HOST=${DB_HOST:-localhost}
 read -p "DB Name: " DB_NAME
@@ -30,7 +31,7 @@ read -p "License Key: " LICENSE_KEY
 echo ""
 
 HOME_DIR=$(eval echo ~)
-REPO_DIR="$HOME_DIR/YummyCloud"
+REPO_DIR="$HOME_DIR/NKG"
 BACKEND_DIR="$REPO_DIR/backend"
 PUBLIC_HTML="$HOME_DIR/public_html"
 
@@ -39,9 +40,9 @@ if [ -d "$REPO_DIR/.git" ]; then
     cd "$REPO_DIR" && git checkout -- . && git pull
 elif [ -d "$REPO_DIR" ]; then
     rm -rf "$REPO_DIR"
-    cd "$HOME_DIR" && git clone https://github.com/gdnnepal/YummyCloud.git YummyCloud
+    cd "$HOME_DIR" && git clone https://github.com/gdnnepal/NKG.git NKG
 else
-    cd "$HOME_DIR" && git clone https://github.com/gdnnepal/YummyCloud.git YummyCloud
+    cd "$HOME_DIR" && git clone https://github.com/gdnnepal/NKG.git NKG
 fi
 
 if [ ! -d "$BACKEND_DIR" ]; then
@@ -114,7 +115,7 @@ if [ -n "$LICENSE_KEY" ]; then
     php artisan tinker --execute="\App\Models\Setting::set('license_key','$LICENSE_KEY');"
     LICENSE_RESULT=$(curl -s -X POST https://license.gdn.com.np/api/verify \
         -H "Content-Type: application/json" \
-        -d "{\"license_key\":\"$LICENSE_KEY\",\"product_slug\":\"yummycloud\",\"domain\":\"$(echo $DOMAIN | sed 's|https://||;s|http://||;s|/.*||')\",\"timestamp\":$(date +%s)}")
+        -d "{\"license_key\":\"$LICENSE_KEY\",\"product_slug\":\"nkg\",\"domain\":\"$(echo $DOMAIN | sed 's|https://||;s|http://||;s|/.*||')\",\"timestamp\":$(date +%s)}")
     if echo "$LICENSE_RESULT" | grep -q '"status":"valid"'; then
         echo "   ✓ License activated successfully!"
         php artisan tinker --execute="\App\Models\Setting::set('license_valid','true');"

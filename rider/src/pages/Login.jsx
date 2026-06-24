@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { HiOutlineTruck, HiOutlineEye, HiOutlineEyeSlash, HiOutlinePhone, HiOutlineLockClosed } from 'react-icons/hi2';
+import { HiOutlineEye, HiOutlineEyeSlash, HiOutlinePhone, HiOutlineLockClosed } from 'react-icons/hi2';
 import api from '../services/api';
 
 function Login() {
@@ -47,10 +47,10 @@ function Login() {
     <div className="min-h-screen bg-white flex flex-col items-center justify-center px-6">
       {/* Logo / Branding */}
       <div className="text-center mb-10">
-        <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <HiOutlineTruck className="w-8 h-8 text-primary" />
+        <div className="w-20 h-20 flex items-center justify-center mx-auto mb-4">
+          <img src="/nkg.svg" alt="Newari Khaja Ghar" className="w-full h-full object-contain" />
         </div>
-        <h1 className="text-2xl font-bold text-gray-900">{kitchenName || 'Rider'}</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{kitchenName || 'Newari Khaja Ghar'}</h1>
         <p className="text-sm text-gray-500 mt-1">Delivery Partner Login</p>
       </div>
 

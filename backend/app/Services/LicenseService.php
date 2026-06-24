@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 class LicenseService
 {
     private string $verifyUrl = 'https://license.gdn.com.np/api/verify';
-    private string $productSlug = 'yummycloud';
+    private string $productSlug = 'nkg';
 
     /**
      * Verify the license key against the license server.

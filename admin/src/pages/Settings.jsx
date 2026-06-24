@@ -15,7 +15,7 @@ const tabs = [
 
 const settingsConfig = {
   store: [
-    { key: 'kitchen_name', label: 'Kitchen / Restaurant Name', type: 'text', placeholder: 'e.g. YummyCloud Kitchen' },
+    { key: 'kitchen_name', label: 'Kitchen / Restaurant Name', type: 'text', placeholder: 'e.g. NKG Kitchen' },
     { key: 'kitchen_phone', label: 'Kitchen Phone', type: 'text', placeholder: '9800000000' },
     { key: 'kitchen_address', label: 'Kitchen Address', type: 'text', placeholder: 'e.g. Kathmandu, Nepal' },
     { key: 'support_phone', label: 'Support Phone (WhatsApp)', type: 'text', placeholder: '9800000000' },
@@ -394,7 +394,7 @@ function LicensePanel() {
             {verifying ? 'Verifying...' : 'Activate'}
           </button>
         </div>
-        <p className="text-[10px] text-gray-400 mt-1.5">Enter your YummyCloud license key to activate the product.</p>
+        <p className="text-[10px] text-gray-400 mt-1.5">Enter your NKG license key to activate the product.</p>
       </div>
     </div>
   );

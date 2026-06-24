@@ -1,7 +1,7 @@
 {
-  "name": "Yummy Tummy",
-  "short_name": "Yummy Tummy",
-  "description": "Order delicious food from Yummy Tummy",
+  "name": "Newari Khaja Ghar",
+  "short_name": "NKG",
+  "description": "Order authentic Newari khaja, dhat set, bara and more from Newari Khaja Ghar, Biratnagar.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -10,16 +10,16 @@
   "categories": ["food", "shopping"],
   "icons": [
     {
-      "src": "/fav.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "/nkg.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "/fav.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "/nkg.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     }
   ],
   "screenshots": [],

@@ -83,11 +83,11 @@ function Login() {
           {storeLogo ? (
             <img src={`${import.meta.env.VITE_API_URL?.replace('/api', '')}/storage/${storeLogo}`} alt="" className="w-full h-full object-cover rounded-full" />
           ) : (
-            <span className="text-3xl font-bold text-primary">{(storeName || t('app_name')).charAt(0)}</span>
+            <img src="/nkg.svg" alt="Newari Khaja Ghar" className="w-12 h-12 object-contain" />
           )}
         </div>
-        <h1 className="text-2xl font-bold text-white">{storeName || t('app_name')}</h1>
-        <p className="text-sm text-white/80 mt-1">Delicious food, delivered fast</p>
+        <h1 className="text-2xl font-bold text-white">{storeName || 'Newari Khaja Ghar'}</h1>
+        <p className="text-sm text-white/80 mt-1">Authentic Newari Food, Delivered Fresh</p>
       </div>
 
       {/* Form Card */}
